@@ -1,0 +1,139 @@
+/* === Interactive add-ons (keeps your black/white style) === */
+
+/* Sticky book button */
+.sticky-book-btn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:9999;
+  display:none;
+  box-shadow: 0 14px 38px rgba(0,0,0,.25);
+}
+
+/* Booking overlay */
+.bookingOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.65);
+  display:none;
+  z-index:10000;
+  padding:20px;
+}
+.bookingOverlay.open{ display:grid; place-items:center; }
+
+.bookingModal{
+  width:min(640px, 94vw);
+  background: rgba(10,10,10,.96);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:16px;
+  color:#fff;
+}
+.bookingHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.bookingClose{
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08);
+  color:#fff;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+.bookingMuted{ color: rgba(255,255,255,.7); margin-top:6px; }
+
+.bookingField{ display:grid; gap:6px; margin: 12px 0; }
+.bookingField span{ font-size:14px; color: rgba(255,255,255,.7); }
+
+.bookingField input, .bookingField select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.25);
+  color:#fff;
+  outline:none;
+}
+.bookingGrid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+
+.bookingChips{ display:flex; gap:8px; flex-wrap:wrap; }
+.bookingChips .chip{
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color:#fff;
+  border-radius:999px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+.bookingChips .chip.active{
+  border-color: rgba(255,255,255,.35);
+  background: rgba(255,255,255,.14);
+}
+
+.bookingActions{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.bookingBtn, .bookingGhost{
+  flex:1;
+  text-align:center;
+  border-radius:12px;
+  padding:10px 12px;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.18);
+}
+.bookingBtn{ background: rgba(255,255,255,.14); color:#fff; cursor:pointer; }
+.bookingGhost{ background: rgba(0,0,0,.20); color:#fff; }
+
+.bookingPreview{
+  margin-top:12px;
+  color: rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:10px 12px;
+  white-space: pre-wrap;
+}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  display:none;
+  background: rgba(0,0,0,.88);
+  z-index: 10001;
+}
+.lightbox.open{ display:block; }
+.lightbox img{
+  max-width: min(92vw, 1100px);
+  max-height: 84vh;
+  display:block;
+  margin: 60px auto 20px;
+  border-radius: 14px;
+}
+.lightboxClose{
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.10);
+  color:#fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor:pointer;
+}
+
+/* Reveal-on-scroll */
+.reveal{
+  opacity:0;
+  transform: translateY(14px);
+  transition: opacity .45s ease, transform .45s ease;
+  will-change: opacity, transform;
+}
+.reveal.reveal-in{
+  opacity:1;
+  transform: translateY(0);
+}
+
+@media (max-width: 620px){
+  .bookingGrid{ grid-template-columns: 1fr; }
+}
